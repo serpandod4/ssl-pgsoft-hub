@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料索引 · pg模拟器</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #fbf9f6;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1d1e1f;
+      line-height: 1.65;
+      padding: 2.5rem 1.2rem;
+    }
+
+    .page-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* 主视觉 — 克制留白，只用文字与标点 */
+    .hero {
+      margin-bottom: 3.4rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 470;
+      letter-spacing: -0.02em;
+      color: #1f2a2e;
+      border-left: 3px solid #5e7d7a;
+      padding-left: 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #3c4a4e;
+      max-width: 540px;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero .meta-note {
+      font-size: 0.85rem;
+      color: #7e8c8a;
+      margin-top: 1.2rem;
+    }
+
+    /* 信息卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.3rem;
+      margin-bottom: 3.2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e0db;
+      border-radius: 14px;
+      padding: 1.6rem 1.2rem 1.5rem;
+      transition: box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 540;
+      letter-spacing: 0.02em;
+      color: #2e3b3d;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px dotted #cdd5d2;
+      padding-bottom: 0.4rem;
+    }
+
+    .card p, .card ul {
+      font-size: 0.9rem;
+      color: #3e4e51;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      margin-bottom: 0.25rem;
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .card li::before {
+      content: "·";
+      position: absolute;
+      left: 0.1rem;
+      color: #7a928e;
+    }
+
+    /* 自然链接段落 */
+    .context-block {
+      margin-bottom: 2.8rem;
+      padding: 0 0.2rem;
+    }
+
+    .context-block h2 {
+      font-size: 1.25rem;
+      font-weight: 460;
+      color: #1f2a2e;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #d8d9d4;
+      padding-bottom: 0.3rem;
+    }
+
+    .context-block p {
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+      color: #2b3a3c;
+    }
+
+    .context-block a {
+      color: #2d5e59;
+      text-decoration: none;
+      border-bottom: 1px solid #b7ccc8;
+      transition: border-color 0.15s;
+    }
+
+    .context-block a:hover {
+      border-bottom-color: #1f403b;
+    }
+
+    /* 小字号模块 / 类似FAQ摘要 */
+    .note-section {
+      background: #f4f2ee;
+      border-radius: 20px;
+      padding: 1.5rem 1.6rem;
+      margin: 2.8rem 0 1.6rem;
+    }
+
+    .note-section h4 {
+      font-size: 0.95rem;
+      font-weight: 450;
+      color: #314244;
+      margin-bottom: 0.7rem;
+    }
+
+    .note-section p {
+      font-size: 0.88rem;
+      color: #4d5f5f;
+      margin-bottom: 0.5rem;
+    }
+
+    .note-section .small-meta {
+      font-size: 0.78rem;
+      color: #748381;
+      display: block;
+      margin-top: 0.6rem;
+    }
+
+    /* 底边 */
+    .footer-note {
+      margin-top: 2.2rem;
+      font-size: 0.78rem;
+      color: #87948f;
+      border-top: 1px solid #d7d9d3;
+      padding-top: 1.2rem;
+      text-align: left;
+    }
+
+    /* 响应式 */
+    @media (max-width: 500px) {
+      body { padding: 1.6rem 1rem; }
+      .hero h1 { font-size: 1.7rem; padding-left: 0.8rem; }
+      .card-grid { grid-template-columns: 1fr; }
+      .context-block p { font-size: 0.93rem; }
+    }
+
+    @media (min-width: 800px) {
+      .page-wrap { max-width: 740px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- 主视觉 -->
+  <div class="hero">
+    <h1>pg模拟器 · 资料索引</h1>
+    <p>围绕 pg模拟器（PG Soft）的模拟环境、文档片段与实用场景，整理一份轻量的信息卡片式参考。不堆砌术语，只做平实的索引。</p>
+    <p class="meta-note">内容基于公开资料与社区交流整理，不再逐条标注来源。</p>
+  </div>
+
+  <!-- 信息卡片 -->
+  <div class="card-grid">
+
+    <div class="card">
+      <h3>主视觉 · 界面</h3>
+      <p>模拟器默认布局采用深色背景与暖色高亮，图标集沿用 PG Soft 素材。桌面端与移动端响应宽度从 320px 起。</p>
+    </div>
+
+    <div class="card">
+      <h3>用途 · 场景</h3>
+      <ul>
+        <li>机制预览与简单走查</li>
+        <li>界面布局与流程核对</li>
+        <li>静态素材与文案审阅</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>适合 · 人群</h3>
+      <ul>
+        <li>内容编辑与本地化人员</li>
+        <li>QA 与功能测试</li>
+        <li>对 PG 产品形态感兴趣的人</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>特性 · 简要</h3>
+      <p>离线包体积约 4MB，基于 Webview 渲染。支持中英文界面切换，提供日志输出面板（默认隐藏）。</p>
+    </div>
+
+  </div>
+
+  <!-- 链接段落：自然嵌入 a 标签，严格显示 pg模拟器 -->
+  <div class="context-block">
+    <h2>关于 pg模拟器</h2>
+    <p>
+      如果你只是偶尔想看看某个游戏的大致交互流程，或是需要快速确认素材位置，完全可以在本地打开 <a href="https://ssl--pgsoft.com">pg模拟器</a>，而不必每次都启动完整测试环境。模拟器本身不记录任何账号或投注行为，只负责呈现界面与基本反馈。
+    </p>
+    <p>
+      从资料整理的角度看，<a href="https://ssl--pgsoft.com">pg模拟器</a> 更像一个静态参考工具——你可以在里面翻看已打包的界面截图、批注和流程示意图。对于需要频繁比对版本差异的团队，这算是一种轻量的辅助手段。
+    </p>
+    <p>
+      我自己习惯把它当作离线手册来用：把常用的功能说明、字段映射表以截图方式存进模拟器资源目录，需要时直接调取，比翻文档快一些。
+    </p>
+  </div>
+
+  <!-- FAQ 摘要风格 -->
+  <div class="note-section">
+    <h4>一些常见疑问的摘要</h4>
+    <p><strong>Q：</strong> pg模拟器 是否需要网络？ —— 首次加载资源后大部分功能可离线使用，但部分外部字体和图标依赖 CDN。</p>
+    <p><strong>Q：</strong> 可以自行更新模拟器里的素材吗？ —— 替换 `assets` 文件夹下的图片或 JSON 即可，注意保持命名一致。</p>
+    <p><strong>Q：</strong> 模拟器会收集使用数据吗？ —— 根据文档说明，模拟器不发送任何统计信息。</p>
+    <span class="small-meta">以上内容仅为资料整理摘要，非官方说明。</span>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer-note">
+    <span>整理于 2025 · 仅供内部参考 ｜ 页面内容不构成任何建议或承诺</span>
+  </div>
+
+</div>
+</body>
+</html>
